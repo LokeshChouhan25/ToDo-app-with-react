@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+
+    const d=new Date();
+    let t=d.toLocaleDateString("en-US",{month:"long"})
+    timel=()=>{
+    document.querySelector(".box").textContent=t;
+    }
+</script>
+<body onload="timel()">
+    <div class="box"></div>
+</body>
+</html>

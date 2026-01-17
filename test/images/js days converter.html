@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #main{
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            height: 100px;
+            box-shadow: 1px 1px 10px silver;
+            border: 5px solid black;
+        }
+        h3{
+            margin: 20px auto;
+        }
+        .abc{
+            width: 100%;
+            height: 30px;
+            padding: 10px;
+            font: bold 17px arial;
+        }
+    </style>
+    <script>
+        calculation=()=>{
+            let y=0,m=0,w=0;
+            x=parseInt(document.querySelector("#t1").value);
+            if(isNaN(x)){
+                 document.querySelector("#result").textContent="Please Enter any Value";
+            }
+            else{
+            if(x>=365)
+            {
+                y=parseInt(x/365);
+                x=x%365;
+            }
+             if(x>=30)
+            {
+                m=parseInt(x/30);
+                x=x%30;
+            }
+             if(x>=7)
+            {
+                w=parseInt(x/7);
+                x=x%7;
+            }
+            document.querySelector("#result").textContent=`${y}year ${m}Months ${w}Week ${x}Day`;
+        }
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+        <input type="number" placeholder="Enter Value on days" id="t1" class="abc" onkeyup="calculation()">
+        <h3 id="result">hello</h3>
+    </div>
+</body>
+</html>

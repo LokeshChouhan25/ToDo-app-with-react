@@ -1,0 +1,250 @@
+
+
+:root {
+  --paper: #fffef0;         /* Warm paper color */
+  --ink: #2c3e50;           /* Dark blue-grey ink */
+  --pencil: #95a5a6;        /* Light pencil grey */
+  --highlight: #f1c40f;     /* Highlighter yellow */
+  --accent: #e67e22;        /* Orange marker */
+  --blue-pen: #2980b9;      /* Blue pen */
+  --line-color: #e0e0e0;    /* Notebook line color */
+}
+
+body {
+  font-family: 'Patrick Hand', cursive; 
+  background-color: #f0f2f5;
+  background-image: radial-gradient(#d7d7d7 1px, transparent 1px);
+  background-size: 20px 20px; 
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1rem;
+}
+
+/* The Main Card - Looks like a torn page */
+.todo-card {
+  background: var(--paper);
+  padding: 2rem;
+  position: relative;
+  /* Uneven corners to look like paper */
+  border-radius: 2px 2px 2px 2px; 
+  box-shadow: 
+    5px 5px 0 rgba(0,0,0,0.1), /* Hard shadow */
+    0 0 5px rgba(0,0,0,0.05);
+  border: 1px solid #dcdcdc;
+  transform: rotate(-1deg); /* Slight tilt for imperfection */
+}
+
+/* Header with Underline Scribble */
+h1 {
+  text-align: center;
+  color: var(--ink);
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+  border-bottom: 3px solid var(--highlight); /* Highlighter underline */
+  display: inline-block;
+  width: 100%;
+  padding-bottom: 5px;
+}
+
+/* Input Area */
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 10px 5px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--ink); /* Dashed line to write on */
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.3rem;
+  color: var(--blue-pen);
+  outline: none;
+}
+
+.input-group input::placeholder {
+  color: var(--pencil);
+}
+
+.input-group input:focus {
+  border-bottom: 2px solid var(--blue-pen);
+}
+
+/* Add Button - Hand Drawn Circle */
+.btn-add {
+  background: var(--ink);
+  color: white;
+  border: none;
+  /* Messy circle shape */
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; 
+  width: 50px;
+  height: 50px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.btn-add:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Filter Tabs - Text with scribbles */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 2rem;
+}
+
+.filter-tabs button {
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 5px 15px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--pencil);
+  transition: all 0.2s;
+}
+
+.filter-tabs button.active {
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  /* Roughly drawn box around active tab */
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-weight: bold;
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-color); /* Notebook lines */
+  font-size: 1.3rem;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* Checkbox - Hand drawn box */
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  /* Uneven square */
+  border-radius: 3px 5px 3px 2px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.task-item.completed .checkbox {
+  border-color: var(--success);
+  color: var(--success); /* The checkmark appears */
+}
+
+.task-item.completed .text {
+  color: var(--pencil);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent); /* Orange strikethrough */
+  text-decoration-thickness: 2px;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  opacity: 0.6;
+  font-family: 'Patrick Hand', cursive;
+  transition: transform 0.2s;
+}
+
+.btn-icon:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.btn-icon.edit { color: var(--accent); }
+.btn-icon.delete { color: #e74c3c; }
+
+/* Edit Mode Input */
+.edit-group {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.edit-group input {
+  flex: 1;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.3rem;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  background: rgba(230, 126, 34, 0.1);
+  padding: 2px 5px;
+  outline: none;
+}
+
+.btn-save {
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 5px 2px 5px 2px;
+  padding: 0 15px;
+  font-family: 'Patrick Hand', cursive;
+  cursor: pointer;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--pencil);
+  font-style: italic;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.footer-info {
+  margin-top: 2rem;
+  text-align: right;
+  font-size: 1rem;
+  color: var(--pencil);
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+  /* Imperfect line using clip-path could go here, but border is simpler */
+}

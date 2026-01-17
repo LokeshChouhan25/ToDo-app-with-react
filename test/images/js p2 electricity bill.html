@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js practical no 12 Electricity Bill</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #9999;
+        }
+        #main{
+            width: 500px;
+            height: auto;
+            background-color: white;
+            box-shadow: 1px 1px 10px black;
+            padding: 10px;
+            border-radius: 20px;
+
+
+        }
+        h1,h3{
+            text-align: center;
+        }
+        td{
+            font-size: 17px ;
+            border: 2px solid black;
+        }
+        h4{
+            color: brown;
+            font-size: 18px;
+        }
+       
+        td:nth-child(1){
+            font-weight: bold;
+            font-size: 16px;
+            width: 130px;
+            background-color: yellow;
+        }
+        td:nth-child(2){
+            width: 200px;
+        }
+.xyz{
+    width: 150px;
+    font: bold 18px 'arial';
+    margin: 0px 40px;
+    /* background:linear-gradient(to left, blue,white 50%) */
+    border-radius: 20px;
+}
+#b1{
+    display: none;
+}
+    </style>
+    <script>
+        showbill=()=>
+    {
+        document.querySelector("#b1").style.display="inline"
+        document.querySelector("#d1").textContent=new Date().toLocaleDateString("en-GB",
+        {
+            day:"2-digit",month:"long",year:"numeric"
+        })
+        let u=prompt("Enter Number Of Units Consumed", "0");
+        u=parseInt(u);
+        if(u>=0 && u<100)
+        {
+            x=2.48;
+            bill=u*x;
+        }
+        else if(u>=100 && u<200)
+        {
+            x=3.48;
+            bill=u*x;
+        }
+        else if(u>=200 && u<300)
+        {
+            x=4.40;
+            bill=u*x;
+        }
+        else if(u>=300 && u<400)
+        {
+            x=5.40;
+            bill=u*x;
+        }
+        else if(u>=400 && u<500)
+        {
+            x=6.40;
+            bill=u*x;
+        }
+        else {
+            x=7.50;
+            bill=u*x;
+        }
+        if(bill>0 && bill<1000)
+        {
+            sc=2;
+            h=bill*sc/100;
+        }
+        else if(bill>1000 && bill<2000)
+        {
+            sc=3;
+            h=bill*sc/100;
+        }
+         else if(bill>2000 && bill<3000)
+        {
+            sc=4;
+            h=bill*sc/100;
+        }
+         else
+        {
+            sc=5;
+            h=bill*sc/100;
+        }
+        total=parseInt(bill+h+50);
+        latefee=total*5/100;
+        z=total+latefee;
+        document.querySelector("#a1").textContent=u+" Units";
+        document.querySelector("#a2").textContent=x+" Per Unit Charge";
+        document.querySelector("#a3").textContent=parseInt(bill)+"/-";
+        document.querySelector("#a4").textContent=parseInt(h)+"/-"+"@"+sc+"%";
+        document.querySelector("#a5").textContent="50";
+        document.querySelector("#a6").textContent=parseInt(total)+"/-";
+        document.querySelector("#a7").textContent=parseInt(latefee)+"/-"+" @5%";
+        document.querySelector("#a8").textContent=parseInt(z)+"/-";
+        
+    }
+    </script>
+</head>
+<body>
+    
+    <div id="main">
+        <h1>Western Electricity Board</h1>
+        <h3>Electricity Bill</h3>
+        <h4>Personal Details</h4>
+        <table  width="100%" cellspacing="1px">
+            <tr><td>Costermer Id </td><td>1234567891</td></tr>
+            <tr><td>Name </td><td>Lokesh Chouhan</td></tr>
+            <tr><td>Address </td><td>Meghdoot Nager, Mandsaur</td></tr>
+            <tr><td>Mobile Number</td><td>7879092513</td></tr>
+            <tr><td>Date</td><td id="d1"></td></tr>
+        </table>
+        <h4>Bill Details</h4>
+        <table width="100%" cellspacing="1px">
+            <tr><td>Units</td><td id="a1">0</td></tr>
+            <tr><td>Per Unit Rate</td><td id="a2">0</td></tr>
+            <tr><td>Gross Bill</td><td id="a3">0</td></tr>
+            <tr><td>Services Charges</td><td id="a4">0</td></tr>
+            <tr><td>Meter Rent</td><td id="a5">0</td></tr>
+            <tr><td>Net Bill</td><td id="a6">0</td></tr>
+            <tr><td>Late Fees</td><td id="a7">0</td></tr>
+            <tr><td>With Late Fees</td><td id="a8">0</td></tr>
+        </table>
+        <div class="box">
+            <input type="button" value="Generate Bill" class="xyz" onclick="showbill();     ">
+            <input type="button" value="Print Bill" class="xyz" id="b1" onclick="window.print();">
+        </div>
+    </div>
+</body>
+</html>

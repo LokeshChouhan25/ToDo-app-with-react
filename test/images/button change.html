@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #btn{
+            width: 200px;
+            height: 50px;
+            background-color: brown;
+            border-radius: 20px;
+            /* border: none; */
+            /* color: white; */
+            font-size: 15px;
+            font-weight: bold;
+            transition: 50s;
+        }
+    </style>
+</head>
+<body>
+    <input type="button" id="btn" value="Collect Now" onclick="change()">
+    <script>
+        change =()=>
+    {
+document.querySelector("#btn").value="Buy Now";
+// document.querySelector("#btn").style.transition="1s";
+document.querySelector("#btn").style.backgroundColor="white";
+    }
+    </script>
+</body>
+</html>

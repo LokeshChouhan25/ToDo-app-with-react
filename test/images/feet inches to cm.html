@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: antiquewhite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #main
+        {
+            width: 500px;
+            height: 100px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+            display: flex;
+            gap: 30px;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid black;
+            box-shadow: 0 0 20px black;
+        }
+#a1, #a2{
+    width: 100px;
+    height: 30px;
+}
+#re{
+    width: 100px;
+    height: 26px;
+}
+h3{
+    font-size: 22px;
+    color: blue;
+    text-shadow: 0 0 20px black;
+}
+    </style>
+    <script>
+        result=()=>{
+            let f=document.querySelector("#a1").value;
+            let i=document.querySelector("#a2").value;
+            feet=f*30.48;
+            inc=i*2.54;
+         cm=feet+inc;
+            document.querySelector("#re").value=cm.toFixed(0);
+        }
+    </script>
+</head>
+<body onload="result()">
+    <div id="main">
+        <div class="box">
+             <h3>Feet</h3>
+            <select id="a1" onchange="result()" >
+                <option value="0">0</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+            </select>
+           
+        </div>
+        <div class="box">
+             <h3>Inches</h3>
+             <select id="a2" onchange="result()">
+                <option value="0">0</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+            </select>
+           
+        </div>
+        <div class="box">
+            <h3>CM</h3>
+<input type="number" id="re" readonly>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        body
+        {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #7777;
+        }
+        #main{
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            width: 400px;
+            height:auto;
+            box-shadow: 1px 1px 10px black;
+
+        }
+        h2{
+            text-align: center;
+            color: blue;
+            font-family: cursive;
+            text-shadow: 0 0 20px greenyellow;
+        }
+.btn
+{
+    width: 95%;
+    margin: 5px;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: blue;
+    color: white;
+    margin-left: 10px;
+    border-radius: 15px;
+    border: none;
+    
+}
+#x1,#x2,#x3{
+    color: red;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    
+}
+td{
+    width: 100%;
+    border: 1px solid black;
+    padding: 10px;
+}
+#r1 ,#r2 ,#r3{
+    width: 100%;
+    margin: 5px;
+    accent-color: gold;
+    
+}
+label{
+    font-weight: bold;
+}
+span{
+    color: red;
+    font-size: 20px;
+}
+table{
+display: none;
+    width: 100%;
+    /* transition: all; */
+}
+    </style>
+    <script>
+        updatevalue=(id)=>{
+            let x=document.getElementById(id).value;
+            document.getElementById(id+"val").innerHTML=x;
+        }
+        calculation=()=>{
+            document.querySelector("#tt").style.display="block";  
+            document.querySelector("#tt").style.transition="1s";  
+            let p=eval(document.querySelector("#r1val").textContent);
+            let r=eval(document.querySelector("#r2val").textContent);
+            let n=eval(document.querySelector("#r3val").textContent);
+            r=r/12/100; //annual to monthly rate
+            let t=Math.pow(1+r,n);
+            let emi=(p*r*t)/(t-1);
+            document.querySelector("#x1").textContent="₹"+parseInt(emi)+"/-"; 
+            document.querySelector("#x2").textContent="₹"+parseInt(emi*n)+"/-"; 
+            document.querySelector("#x3").textContent="₹"+parseInt(emi*n-p)+"/-"; 
+            
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+        <h2>EMI Calulater</h2>
+        <div class="box">
+            <label >💵 Loan Amount (₹) : <span id="r1val" class="abs">500000</span></label><br>
+            <input type="range" min="100000" max="10000000" step="10000" value="500000"
+            id="r1" oninput="updatevalue('r1')">
+        </div>
+         <div class="box">
+            <label >💸 Interest Rate (% per Year) : <span id="r2val" class="abs">5</span></label><br>
+            <input type="range" min="1" max="20" step="0.1" value="10"
+            id="r2" oninput="updatevalue('r2')">
+        </div>
+         <div class="box">
+            <label >🗓️ Tenure (In Month) : <span id="r3val" class="abs">60</span></label><br>
+            <input type="range" min="12" max="120" step="6" value="60"
+            id="r3" oninput="updatevalue('r3')">
+        </div>
+        <input type="button" value="EMI Calculater" class="btn" onclick="calculation();" >
+        <table width="100%" id="tt" cellspacing="10px" >
+            <tr><td>Monthly EMI (₹) :</td><td id="x1">0</td></tr>
+            <tr><td>Net Payble (₹) :</td><td id="x2">0</td></tr>
+            <tr><td>Interest Payble (₹) :</td><td id="x3">0</td></tr>
+            
+        </table>
+    </div>
+</body>
+</html>

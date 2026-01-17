@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 3px;
+            box-sizing: border-box;
+            
+        }
+        label{
+            font-weight: bold;
+            color: blue;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #909090;
+        }
+        #main{
+            width: 400px;
+            height: auto;
+            padding: 10px;
+            background-color: white;
+            border-radius: 20px;
+            border-top: 8px solid blue;
+            border-bottom: 8px solid blue;
+            box-shadow: 0 0  20px black;
+        }
+        h2{
+            text-align: center;
+            color: brown;
+        }
+        .box{
+            /* background-color: yellow; */
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+        .abc{
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+        }
+        .b1, .b2{
+            width: 100%;
+
+            background-color:  rgba(85, 85, 232, 0.848);
+            border: none;
+            font-weight: bold;
+            border-radius: 5px;
+            /* box-shadow: 0 0 5px black; */
+            cursor: pointer;
+            font-size: 15px;
+            padding: 10px;
+            color: white;
+            margin-top: 10px;
+        }
+        .b2{
+            display: none;
+        }
+        .b1{
+            display: block;
+        }
+        .b1:hover,.b2:hover{
+            background: linear-gradient(100deg, blue, green, red);
+        }
+        .bill{
+            border: 2px dotted black;
+            /* text-align: center; */
+            display: none;
+            
+        }
+        p{
+            border-bottom: 2px dashed black;
+        }
+       
+    </style>
+    <script>
+        gstbill=()=>{
+            document.querySelector(".b2").style.display="block"
+            document.querySelector(".b1").style.display="none"
+            document.querySelector(".bill").style.display="block";
+            document.querySelector("#number").textContent=Date.now();
+            document.querySelector("#dt").textContent=new Date().toLocaleDateString("en-GB");
+            let amount=parseInt(document.querySelector("#t1").value);
+            let gst=parseInt(document.querySelector("#t2").value);
+           let type= document.querySelector('input[type="radio"]:checked').value;
+           if(type=="a1"){
+                document.querySelector("#x1").textContent="Base Amount";
+                document.querySelector("#x2").textContent="GST Rate";
+                document.querySelector("#x3").textContent="GST Amount";
+                document.querySelector("#x4").textContent="Total Amount";
+                x=(amount*gst)/100;
+                document.querySelector("#y1").textContent=" : ₹ "+amount;
+                document.querySelector("#y2").textContent=" : ₹ "+gst+"%";
+                document.querySelector("#y3").textContent=" : ₹ "+x.toFixed(2);
+                document.querySelector("#y4").textContent=" : ₹ "+(amount+x).toFixed(2);
+           }
+           else{
+              document.querySelector("#x1").textContent="Tatal (Inc. GST)";
+                document.querySelector("#x2").textContent="GST Rate";
+                document.querySelector("#x3").textContent="Base Amount";
+                document.querySelector("#x4").textContent="GST Amount";
+                x=amount/(1+gst/100);
+                document.querySelector("#y1").textContent=" : ₹ "+amount;
+                document.querySelector("#y2").textContent=" : ₹ "+gst+"%";
+                document.querySelector("#y3").textContent=" : ₹ "+x.toFixed(2);
+                document.querySelector("#y4").textContent=" : ₹ "+(amount-x).toFixed(2);
+           }
+            
+        }
+         printinvoice=()=>{
+
+            printSpecificSection();
+            document.querySelector(".b1").style.display="block";
+            document.querySelector(".b2").style.display="none";
+        }
+        function printSpecificSection() {
+            document.querySelector(".bill").style.display="grid"
+            const section = document.querySelector('.bill').innerHTML;
+            const originalContent = document.body.innerHTML;
+
+            // Replace the body content with the section content
+            document.body.innerHTML = section;
+
+            // Trigger the print dialog
+            window.print();
+
+            // Restore the original content
+            document.body.innerHTML = originalContent;
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+            <h2>🗓️ GST Calculator</h2>
+            <div class="box">
+                <label for="">💸 Enter Amount</label>
+                <input type="number" id="t1" class="abc" 
+                oninput="this.value=this.value.slice(0,10);" placeholder="Enter Amount (₹)" onchange="()">
+            </div>
+            <div class="box">
+                <label for="">✒️ GST Persentage</label>
+                <select class="abc" id="t2">
+                    <option value="1">1%</option>
+                    <option value="5" selected>5%</option>
+                    <option value="12">12%</option>
+                    <option value="18">18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+            <div class="box">
+                <label for=""><input type="radio"  name="gst" class="xyz" value="a1" checked>Exclusive GST(ADD)</label>
+                <label for=""><input type="radio"  name="gst" class="xyz" value="a2">Inclusive GST(REMOVE)</label>
+                <input type="button" value="🖨️ Generate Invoice" class=" b1" onclick="gstbill()">
+                <input type="button" value="🖨️ Print Invoice" class=" b2" onclick="printinvoice()" >
+            </div>
+                <div class="bill">
+                    <h2>Echo Education Point</h2>
+                    <p>Date: <span id="dt"></span>| Invoice NO. : <span id="number"></span></p>
+                    <h2><center>✒️ Invoice ✒️</center></h2>
+                    <table>
+                        <tr><td id="x1"></td><td id="y1"></td></tr>
+                        <tr><td id="x2"></td><td id="y2"></td></tr>
+                        <tr><td id="x3"></td><td id="y3"></td></tr>
+                        <tr><td id="x4"></td><td id="y4"></td></tr>
+                    </table>
+                </div>
+
+    </div>
+</body>
+</html>

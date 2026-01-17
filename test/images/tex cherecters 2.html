@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #main{
+            width: 1000px;
+            height: 200px;
+            box-shadow: 0 0 20px black;
+            border-radius: 20px;
+            place-items: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #t1{
+
+           width: 100%;
+           height: 99%;
+           border: 2px solid black;
+           border-radius: 20px;
+            outline: none;
+            resize: none;
+            position: relative;
+        }
+        .box{width:90%;
+            height: 150px;
+            border-radius: 20px;
+            /* border: 2px solid black; */
+             /* margin: 23px auto; */
+        }
+        h3{
+            position: absolute;
+            margin-top: -40px;
+            margin-left: 825px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="box">
+            <textarea  id="t1"></textarea>
+            <h3><span id="a1"></span> chars</h3>
+        </div>
+    </div>
+<script>
+     let a=document.querySelector("#t1");
+        let b=document.querySelector("#a1");
+        let c=document.querySelector("#a2");
+        a.addEventListener("input",()=>
+        {
+           x=a.value.length;
+           b.textContent=x;
+           c.textContent=50-x
+        });
+</script>
+</body>
+</html>

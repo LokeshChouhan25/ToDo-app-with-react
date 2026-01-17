@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #main{
+            width: 400px;
+            height: 500px;
+            background-color: brown;
+            border-radius: 20px;
+            border:2px solid blue;
+
+
+        }
+        h1{
+            text-align: center;
+        }
+        #a3{
+            width: 100px;
+            height: 40px;
+            border-radius: 30px;
+            border: none;
+            background-color: white;
+            font-size: 20px;
+            margin-left: 100px;
+        }
+        h2{
+            text-align: center;
+        }
+    </style>
+    <script>
+check =()=>{
+    let a="1234567890";
+    b="";
+    b+=a.charAt(Math.floor(Math.random()*10));
+   
+    document.querySelector("#ss").innerHTML=b;
+    
+   
+}
+sub =()=>{
+    let b=document.querySelector("#ss");
+     let c=document.querySelector("#a1");
+    let e=document.querySelector("#a3");
+    let d=document.querySelector("#r");
+ if (b.textContent == c.value) {
+    d.textContent = "WOW";
+} else {
+    d.textContent = "your wrong";
+}
+
+}
+    </script>
+</head>
+<body onload="check()">
+    <div id="main">
+    <h1>Guse the no. 1 to 10</h1>
+    <h2>Enter your no. <input type="number" id="a1"></h2>
+    <!-- <input type="button" value="start" id="a2" " > -->
+    <input type="button" value="submit" id="a3" onclick="sub()" >
+    <h4 id="r"></h4>
+    <h5 id="ss"></h5>
+    </div>
+</body>
+</html>

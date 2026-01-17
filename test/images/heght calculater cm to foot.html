@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     *{
+            margin: 5px;
+            padding: 3px;
+            box-sizing: border-box;
+            
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #909090;
+        }
+        #main{
+            width: 400px;
+            height: 300px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 0  20px black;
+        }
+        h2{
+            text-align: center;
+            color: brown;
+        }
+        .abc{
+            width: 100%;
+        }
+    #bt{
+        width: 100%;
+    }
+    .box{
+        text-align: center;
+        font-size: 30px;
+        font-weight: bold;
+    }
+    </style>
+    <script>
+        calculate=()=>{
+            let cm=document.querySelector("#cm").value;
+            r=cm/30.48;
+            
+            document.querySelector("#ft").innerHTML=r.toFixed(2);
+
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+        <h2>Height Calculater CM to FEET</h2>
+        <input type="number" placeholder="Enter height in CM" class="abc" id="cm">
+        <input type="button"  id="bt" value="calculate" onclick="calculate()">
+<div class="box"> 
+    <p><span id="ft">0</span>Feet</p>
+</div>
+    </div>
+</body>
+</html>

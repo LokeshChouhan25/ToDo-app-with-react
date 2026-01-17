@@ -1,0 +1,50 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+form{
+  width: 1170px;
+  margin: auto;
+  display: flex;
+  gap: 20px;
+}
+h1{
+  text-align: center;
+}
+form input{
+  height: 40px;
+  flex-basis: 80%;
+}
+form button{
+   flex-basis: 20%;
+}
+.outerdiv{
+width: 1170px;
+margin: auto;
+/* background-color: aqua; */
+}
+ul{
+  list-style: none;
+
+}
+li{
+color: white;
+background-color: black;
+position: relative;
+text-align: left;
+font-size: 25px;
+margin-bottom: 20px;
+margin-top: 20px;
+padding: 10px;
+}
+span{
+  position: absolute;
+  right: 20px;
+  cursor: pointer;
+}
+.complittodo{
+  text-decoration: line-through;
+  color: red;
+  background-color: yellow ;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lokesh Chouhan - Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50; /* A modern, dark slate blue */
+      --secondary-color: #3498db; /* A bright, professional blue for accents */
+      --text-color: #333;
+      --light-text-color: #ecf0f1;
+      --container-bg: #ffffff;
+      --shadow-color: rgba(0,0,0,0.1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: #f4f7f6;
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+    .resume-container{
+      display:flex;
+      width:210mm;
+      height:297mm;
+      margin: auto;
+      background: var(--container-bg);
+      /* box-shadow: 0 4px 25px var(--shadow-color); */
+      overflow:hidden;
+      border: 1px solid black;
+    }
+    /* Left Side */
+    .left-column{
+      width: 35%;
+      background: var(--primary-color);
+      color: var(--light-text-color);
+      padding: 40px 25px;
+      border-right:1px solid black ;
+    }
+    .section-title{
+      font-size: 16px;
+      font-weight: 600;
+      margin: 30px 0 15px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--secondary-color);
+      padding-bottom: 8px;
+    }
+    .detail-item{
+      margin-bottom: 15px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .detail-item i{
+      margin-right: 12px;
+      color: var(--secondary-color);
+      width: 16px;
+      text-align: center;
+      margin-top: 3px;
+    }
+    .skill-item{
+      margin-bottom: 15px;
+    }
+    .skill-item p{font-size:14px; margin-bottom: 8px;}
+    .skill-bar{
+      background: rgba(0,0,0,0.2);
+      border-radius:10px;
+      height:8px;
+      overflow:hidden;
+    }
+    .skill-level{
+      height:100%;
+      background: var(--secondary-color);
+      border-radius:10px;
+    }
+
+    /* Right Side */
+    .right-column{
+      width: 65%;
+      padding: 40px;
+    }
+    .main-header h1{
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+    .job-title{
+      font-size: 18px;
+      font-weight: 400;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    .section-title-right{
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 25px 0 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eee;
+    }
+    .summary-text{
+      text-align: justify;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .education-item, .course-item, .work-item{
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    .work-item ul {
+        margin-left: 20px;
+        margin-top: 5px;
+    }
+    .work-item ul li {
+        color: #555;
+    }
+    .project-item {
+        margin-bottom: 15px;
+    }
+    .project-item p strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: #444;
+    }
+    .project-text{
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-container">
+    <div class="left-column">
+      <h3 class="section-title">Contact</h3>
+      <div class="detail-item"><i class="fa fa-map-marker-alt"></i> EWS A-57 Meghdoot Nager, Mandsaur, India</div>
+      <div class="detail-item"><i class="fa fa-phone"></i> +91 7879092513</div>
+      <div class="detail-item"><i class="fa fa-envelope"></i> chouhanlokesh258@gmail.com</div>
+
+      <h3 class="section-title">Skills</h3>
+      <div class="skill-item"><p>HTML</p><div class="skill-bar"><div class="skill-level" style="width:90%"></div></div></div>
+      <div class="skill-item"><p>CSS</p><div class="skill-bar"><div class="skill-level" style="width:85%"></div></div></div>
+      <div class="skill-item"><p>JavaScript</p><div class="skill-bar"><div class="skill-level" style="width:75%"></div></div></div>
+
+      <h3 class="section-title">Languages</h3>
+      <div class="skill-item"><p>Hindi (Native)</p><div class="skill-bar"><div class="skill-level" style="width:100%"></div></div></div>
+      <div class="skill-item"><p>English </p><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+      
+      <h3 class="section-title">Tools</h3>
+      <div class="detail-item"><i class="fa fa-code"></i> VS Code</div>
+      <div class="detail-item"><i class="fab fa-git-alt"></i> GitHub</div>
+    </div>
+
+    <div class="right-column">
+      <header class="main-header">
+        <h1>Lokesh Chouhan</h1>
+        <p class="job-title">Front-End Web Developer</p>
+      </header>
+
+      <section>
+        <h2 class="section-title-right">Professional Summary</h2>
+        <p class="summary-text">
+          Motivated and detail-oriented BCA student with a strong foundation in front-end web development. Proficient in HTML, CSS, and JavaScript, with a passion for creating intuitive and responsive user interfaces. Eager to apply academic knowledge and grow within a dynamic team.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title-right">Education</h2>
+        <div class="education-item"><strong>Bachelor of Computer Application</strong>, Vikram University, Ujjain</div>
+        <div class="education-item"><strong>12th (PCM)</strong>, Govt. School of Excellence, Mandsaur</div>
+      </section>
+
+      <section>
+        <h2 class="section-title-right">Courses</h2>
+        <div class="course-item"><strong>Master Diploma in Computer Application</strong>, Sunrise Institute of T&M (2023)</div>
+      </section>
+
+      <section>
+        <h2 class="section-title-right">Work Experience</h2>
+        <div class="work-item"><strong>Fresher</strong>
+          <ul>
+            <li>Strong foundation in computer science principles and modern front-end development (HTML, CSS, JavaScript).</li>
+            <li>Developed multiple projects demonstrating problem-solving and coding skills.</li>
+          </ul>
+        </div>
+      </section>
+
+    <section>
+  <h2 class="section-title-right">Projects</h2>
+  <div class="project-item">
+    <p><strong>OnePlus Website Clone</strong></p>
+    <p class="project-text">Developed a responsive clone of the official OnePlus website using HTML, CSS, and JavaScript. Focused on replicating the design, layout, and interactive elements to enhance front-end development skills.</p>
+  </div>
+  <div class="project-item">
+    <p><strong>GST Calculator</strong></p>
+    <p class="project-text">A web-based tool that allows users to calculate Goods and Services Tax (GST) quickly and accurately with a clean user interface.</p>
+  </div>
+  <div class="project-item">
+    <p><strong>Captcha Code Generator</strong></p>
+    <p class="project-text">Implemented a JavaScript-based captcha system to enhance form security and prevent automated submissions.</p>
+  </div>
+</section>
+
+    </div>
+  </div>
+</body>
+</html>

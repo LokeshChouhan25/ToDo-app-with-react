@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction:column ;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .abc{
+            width: 100%;
+            height: 30px;
+            padding-left: 5px;
+            margin-bottom: 25px;
+        }
+        ::-webkit-inner-spin-button,::-webkit-outer-spin-button{
+            display: none;
+        }
+        #main{
+            background-color: white;
+            padding: 40px;
+            box-shadow: 1px 1px 10px black;
+            border-radius: 20px;
+        }
+        h2{
+            text-transform: uppercase;
+        }
+    </style>
+    <script>
+        //conversion rate in meter
+        const x={
+            mm:0.001,
+            km:1000,
+            cm:0.01,
+            mi:1609.34,
+            yd:0.9144,
+            ft:0.3048,
+            in:0.0254,
+            mt:1
+        };
+        calculation =()=>
+        {
+            const a=eval(document.querySelector("#t1").value);
+            if(isNaN(a))
+        {
+            alert("Please Enter  any Value")
+            document.querySelector("#t1").focus();
+        }
+        else{
+            const b=document.querySelector("#from").value;
+            const c=document.querySelector("#to").value; 
+            //convert value first in meters
+            const d=a*x[b]; 
+            //convert metter into user choise  
+            const z=d/x[c];     
+            document.querySelector("#result").textContent=
+            `${a} ${b} = ${c}`;
+        }
+         }
+    </script>
+</head>
+<body>
+    <h1>Lenght Calculator</h1>
+    <div id="main">
+        <input type="number" placeholder="Enter Any Value" class="abc" id="t1" oninput="this.value=this.value.slice(0,6)"
+        onkeyup="calculation()">
+        <select name="" id="from" class="abc" onchange="calculation()">
+            <option value="mm">Millimeter</option>
+            <option value="mt" >Meter</option>
+            <option value="km">Kilometer</option>
+            <option value="cm">Centimeter</option>
+            <option value="ft">Foot</option>
+            <option value="in">Inches</option>
+            <option value="mi">Mile</option>
+            <option value="yd">Yard</option>
+        </select>
+        <select name="" id="to" class="abc" onchange="calculation()">
+            <option value="mm">Millimeter</option>
+            <option value="mt" selected>Meter</option>
+            <option value="km">Kilometer</option>
+            <option value="cm">Centimeter</option>
+            <option value="ft">Foot</option>
+            <option value="in">Inches</option>
+            <option value="mi">Mile</option>
+            <option value="yd">Yard</option>
+        </select>
+        <h2 id="result"></h2>
+    </div>
+</body>
+</html>

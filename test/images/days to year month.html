@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: antiquewhite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #main {
+            width: 500px;
+            height: auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+
+            gap: 30px;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid black;
+            box-shadow: 0 0 20px black;
+        }
+#days{
+    width: 80%;
+    height: 30px;
+    text-align: center;
+    font-size: 20px;
+}
+    </style>
+    <script>
+        result = () => {
+            let days = document.querySelector("#days").value;
+            let year = parseInt(days / 365);
+            days = days % 365;
+            let months = parseInt(days / 30);
+            days = days % 30;
+            let week = parseInt(days / 7);
+            days = days % 7;
+            document.querySelector("#re").textContent = year + " year " + months + " Months " + week + " week " + days + " Day";
+        }
+    </script>
+</head>
+
+<body>
+    <div id="main">
+        <h2>Enter Number of Days <input type="number" id="days" onkeyup="result()"></h2>
+        <h1 id="re"></h1>
+    </div>
+</body>
+
+</html>

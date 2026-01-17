@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Chart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+
+    #container {
+      background-color: black;
+      width: 100%;
+      max-width: 1000px;
+      margin: 20px auto;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      border-radius: 10px;
+    }
+
+    input[type=button] {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: wheat;
+      transition: 0.3s;
+    }
+
+    input[type=button]:hover {
+      background-color: orange;
+      color: white;
+    }
+
+    #main {
+      width: 100%;
+      max-width: 1000px;
+      background-color: gray;
+      margin: auto;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .abc {
+      width: 150px;
+      background-color: wheat;
+      border-radius: 10px;```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Chart</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+
+    #container {
+      background-color: black;
+      width: 100%;
+      max-width: 1000px;
+      margin: 20px auto;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      border-radius: 10px;
+    }
+
+    input[type=button] {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: wheat;
+      transition: 0.3s;
+    }
+
+    input[type=button]:hover {
+      background-color: orange;
+      color: white;
+    }
+
+    #main {
+      width: 100%;
+      max-width: 1000px;
+      background-color: gray;
+      margin: auto;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .abc {
+      width: 150px;
+      background-color: wheat;
+      border-radius: 10px;
+      box-shadow: 1px 1px 10px black;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .abc:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 60px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 22px;
+      background-color: blue;
+      color: white;
+      padding: 5px;
+      text-align: center;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body onload="alphachart('alphabate');">
+  <div id="container">
+    <input type="button" value="Alphabet Chart" onclick="alphachart('alphabate');">
+    <input type="button" value="Counting Chart" onclick="alphachart('counting');">
+    <input type="button" value="Hindi Varmala" onclick="alphachart('hindi');">
+  </div>
+
+  <div id="main"></div>
+<script>
+    let a = {
+      alphabate: [
+        { alpha: 'A', for: 'Apple' }, { alpha: 'B', for: 'Ball' }, { alpha: 'C', for: 'Cat' },
+        { alpha: 'D', for: 'Dog' }, { alpha: 'E', for: 'Elephant' }, { alpha: 'F', for: 'Fish' },
+        { alpha: 'G', for: 'Goat' }, { alpha: 'H', for: 'Horse' }, { alpha: 'I', for: 'Ice-Cream' },
+        { alpha: 'J', for: 'Jug' }, { alpha: 'K', for: 'Kite' }, { alpha: 'L', for: 'Lion' },
+        { alpha: 'M', for: 'Monkey' }, { alpha: 'N', for: 'Nest' }, { alpha: 'O', for: 'Orange' },
+        { alpha: 'P', for: 'Parrot' }, { alpha: 'Q', for: 'Queen' }, { alpha: 'R', for: 'Rat' },
+        { alpha: 'S', for: 'Sun' }, { alpha: 'T', for: 'Tiger' }, { alpha: 'U', for: 'Umbrella' },
+        { alpha: 'V', for: 'Van' }, { alpha: 'W', for: 'Watch' }, { alpha: 'X', for: 'Xylophone' },
+        { alpha: 'Y', for: 'Yak' }, { alpha: 'Z', for: 'Zebra' }
+      ],
+      counting: [
+        { alpha: '1', for: 'ONE' }, { alpha: '2', for: 'TWO' }, { alpha: '3', for: 'THREE' },
+        { alpha: '4', for: 'FOUR' }, { alpha: '5', for: 'FIVE' }, { alpha: '6', for: 'SIX' },
+        { alpha: '7', for: 'SEVEN' }, { alpha: '8', for: 'EIGHT' }, { alpha: '9', for: 'NINE' },
+        { alpha: '10', for: 'TEN' }
+      ],
+      hindi: [
+        { alpha: 'अ', for: 'अनार' }, { alpha: 'आ', for: 'आम' }, { alpha: 'इ', for: 'इमली' },
+        { alpha: 'ई', for: 'ईख' }, { alpha: 'उ', for: 'उल्लू' }, { alpha: 'ऊ', for: 'ऊन' },
+        { alpha: 'ए', for: 'एक' }, { alpha: 'ऐ', for: 'ऐनक' }, { alpha: 'ओ', for: 'ओखली' },
+        { alpha: 'औ', for: 'औरत' }, { alpha: 'अं', for: 'अंगूर' }, { alpha: 'अः', for: 'अःकार' },
+        { alpha: 'क', for: 'कबूतर' }, { alpha: 'ख', for: 'खरगोश' }, { alpha: 'ग', for: 'गमला' },
+        { alpha: 'घ', for: 'घर' }, { alpha: 'च', for: 'चमच' }, { alpha: 'छ', for: 'छाता' },
+        { alpha: 'ज', for: 'जहाज' }, { alpha: 'झ', for: 'झंडा' }, { alpha: 'ट', for: 'टमाटर' },
+        { alpha: 'ठ', for: 'ठेला' }, { alpha: 'ड', for: 'डमरू' }, { alpha: 'ढ', for: 'ढोल' },
+        { alpha: 'ण', for: 'णकुल' }, { alpha: 'त', for: 'तरबूज' }, { alpha: 'थ', for: 'थैला' },
+        { alpha: 'द', for: 'दवा' }, { alpha: 'ध', for: 'धनुष' }, { alpha: 'न', for: 'नक्शा' },
+        { alpha: 'प', for: 'पतंग' }, { alpha: 'फ', for: 'फल' }, { alpha: 'ब', for: 'बकरी' },
+        { alpha: 'भ', for: 'भालू' }, { alpha: 'म', for: 'मछली' }, { alpha: 'य', for: 'यज्ञ' },
+        { alpha: 'र', for: 'रथ' }, { alpha: 'ल', for: 'लोटा' }, { alpha: 'व', for: 'विमान' },
+        { alpha: 'श', for: 'शेर' }, { alpha: 'ष', for: 'षट्कोण' }, { alpha: 'स', for: 'सूरज' },
+        { alpha: 'ह', for: 'हाथी' }, { alpha: 'क्ष', for: 'क्षत्रिय' }, { alpha: 'त्र', for: 'त्रिशूल' },
+        { alpha: 'ज्ञ', for: 'ज्ञान' }
+      ]
+    };
+    function alphachart(x) {
+      let main = document.querySelector("#main");
+      main.innerHTML = "";
+      a[x].forEach(data => {
+        let box = document.createElement('div');
+        let heading = document.createElement('h1');
+        let meaning = document.createElement('p');
+        heading.innerHTML = data.alpha;
+        meaning.innerHTML = data.for;
+        box.className = 'abc';
+        box.appendChild(heading);
+        box.appendChild(meaning);
+        main.appendChild(box);
+      });
+    }
+  </script>
+</body>
+</html>
